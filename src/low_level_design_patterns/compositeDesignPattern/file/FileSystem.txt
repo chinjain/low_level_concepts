@@ -1,0 +1,144 @@
+Composite pattern is similar to our Trees pattern we have
+
+Composite say we should have one common abstract class of Interface
+
+STEP 1: Requirements (2 min)
+STEP 2: Entities (nouns)
+STEP 3: UML Class Diagram
+STEP 4: ER Diagram + SQL
+STEP 5: MVC Code (runnable)
+STEP 6: Demo (all flows)
+
+
+// Functional Requirements:
+
+    FR1.  Create file
+    FR2.  Create directory/folder
+    FR3.  Delete file/directory
+    FR4.  Move file/directory
+    FR5.  Copy file/directory
+    FR6.  Rename file/directory
+    FR7.  Read file content
+    FR8.  Write to file
+    FR9.  Search by name/extension
+    FR10. Get file metadata
+          (size, created, modified)
+    FR11. List directory contents
+    FR12. Get file path
+    FR13. Directory size
+          (sum of all files inside)
+
+//Non Functional
+
+    NFR1. Hierarchical structure
+          (tree — dir inside dir)
+    NFR2. SOLID throughout
+    NFR3. Composite pattern
+          (file and dir treated same)
+    NFR4. Thread safe operations
+    NFR5. Simple — 30-45 min
+
+
+Pojo :
+
+    File
+    -size()
+    -isOpen()
+    -name
+
+    Folder : can have one or many Files List<File> files
+    - name
+    - File[] files
+    - Folder[] folders
+
+    UML :
+
+
+    relations ship
+
+    1. File is-a FileSystemItem
+    2. Directory/ folder is-a Filesystem
+    3. Folder has-a fileSystem
+
+    ┌─────────────────────────────────────────────────────────┐
+    │              FileSystemItem <<abstract>>                │
+    │                    (Composite Root)                     │
+    │─────────────────────────────────────────────────────────│
+    │ # itemId: String                                        │
+    │ # name: String                                          │
+    │ # parent: Directory                                     │
+    │ # createdAt: LocalDateTime                              │
+    │ # modifiedAt: LocalDateTime                             │
+    │ # permissions: Set<Permission>                          │
+    │─────────────────────────────────────────────────────────│
+    │ + getName(): String                                     │
+    │ + getPath(): String              ← recursive            │
+    │ + getSize(): long                ← abstract             │
+    │ + delete(): void                 ← abstract             │
+    │ + getType(): FileType            ← abstract             │
+    │ + rename(name): void                                    │
+    │ + getMetadata(): String                                 │
+    └──────────────────────┬──────────────────────────────────┘
+                           │ extends
+                ┌──────────┴──────────┐
+                ▼                     ▼
+    ┌───────────────────┐   ┌─────────────────────────────┐
+    │       File        │   │         Directory            │
+    │  (Leaf Node)      │   │      (Composite Node)        │
+    │───────────────────│   │─────────────────────────────│
+    │ - content: String │   │ - children:                  │
+    │ - fileExtension   │   │   List<FileSystemItem>       │
+    │───────────────────│   │─────────────────────────────│
+    │ + read(): String  │   │ + addItem(item): void        │
+    │ + write(s): void  │   │ + removeItem(item): void     │
+    │ + getSize(): long │   │ + getChildren(): List        │
+    │ + getType()       │   │ + getSize(): long ← sum      │
+    │ + delete(): void  │   │ + getType()                  │
+    └───────────────────┘   │ + delete(): void             │
+                            │ + search(name): List         │
+                            └─────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────┐
+│                   MVC STRUCTURE                         │
+│                                                         │
+│  MODEL                                                  │
+│  FileSystemItem, File, Directory                        │
+│                                                         │
+│  VIEW                                                   │
+│  FileSystemView                                         │
+│  + showTree(dir, indent): void                          │
+│  + showMetadata(item): void                             │
+│  + showSearchResults(list): void                        │
+│  + showContent(content): void                           │
+│  + showError(msg): void                                 │
+│  + showSuccess(msg): void                               │
+│                                                         │
+│  CONTROLLER                                             │
+│  FileSystemController                                   │
+│  + createFile(dir, name, content)                       │
+│  + createDirectory(dir, name)                           │
+│  + deleteItem(item)                                     │
+│  + moveItem(item, target)                               │
+│  + copyItem(item, target)                               │
+│  + renameItem(item, newName)                            │
+│  + searchByName(dir, name)                              │
+│  + searchByExtension(dir, ext)                          │
+│  + listDirectory(dir)                                   │
+│  + readFile(file)                                       │
+│  + writeFile(file, content)                             │
+│                                                         │
+│  SERVICE                                                │
+│  FileSystemService (Singleton)                          │
+│  + createFile(): File                                   │
+│  + createDirectory(): Directory                         │
+│  + delete(): void                                       │
+│  + move(): void                                         │
+│  + copy(): FileSystemItem                               │
+│  + search(): List<FileSystemItem>                       │
+│                                                         │
+│  PATTERNS:                                              │
+│  Composite  → FileSystemItem hierarchy                  │
+│  Singleton  → FileSystemService                         │
+│  Visitor    → for operations (search, size)             │
+└─────────────────────────────────────────────────────────┘

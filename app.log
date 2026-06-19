@@ -1,0 +1,3 @@
+[2026-03-14T17:29:06.490020] [ERROR] Payment failed!/n
+{"timestamp":"2026-03-14T17:29:06.490819","level":"INFO", "thread":"main", "message":"Order placed"}
+/n{"timestamp":"2026-03-14T17:29:06.490852","level":"WARN", "thread":"main", "message":"Stock low"}/n[2026-03-14T17:29:24.938830] [ERROR] Payment failed!/n{"timestamp":"2026-03-14T17:29:24.939482","level":"INFO", "thread":"main", "message":"Order placed"}/n{"timestamp":"2026-03-14T17:29:24.939512","level":"WARN", "thread":"main", "message":"Stock low"}/n
